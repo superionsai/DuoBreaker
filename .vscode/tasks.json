@@ -1,0 +1,79 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe build active file",
+            "command": "C:/mingw64/bin/g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-std=c++17",
+                "-I", "C:/SFML-3.0.0/include",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-L", "C:/SFML-3.0.0/lib",
+                "-lsfml-graphics",
+                "-lsfml-window",
+                "-lsfml-system",
+                "-lopengl32",
+                "-lfreetype"
+            ],
+            "options": { "cwd": "${fileDirname}" },
+            "problemMatcher": ["$gcc"],
+            "group": { "kind": "build", "isDefault": true },
+            "detail": "compiler: C:/mingw64/bin/g++.exe"
+        },
+        {
+            "label": "Build Static",
+            "type": "shell",
+            "command": "C:/mingw64/bin/g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-std=c++17",
+                "-DSFML_STATIC",
+                "-I", "C:/SFML-3.0.0/include",
+                "main.cpp",
+                "-o",
+                "${workspaceFolder}\\main_static.exe",
+                "-L", "C:/SFML-3.0.0/lib",
+                "-static",
+                "-lsfml-graphics-s",
+                "-lsfml-window-s",
+                "-lsfml-system-s",
+                "-lsfml-audio-s",
+                "-lsfml-network-s",
+                "-lsfml-main-s",
+                "-lopengl32",
+                "-lfreetype",
+                "-lws2_32",
+                "-lwinmm",
+                "-lgdi32",
+                "-luser32",
+                "-lole32",
+                "-luuid",
+                "-lsetupapi",
+                "-lversion"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "group": "build",
+            "detail": "Build statically linked executable using SFML -s libraries"
+        },
+        {
+            "label": "Run Static",
+            "type": "shell",
+            "command": "${workspaceFolder}\\main_static.exe",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\SFML-3.0.0\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        }
+    ]
+}
