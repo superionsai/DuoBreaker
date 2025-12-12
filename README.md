@@ -30,4 +30,3 @@ Notes:
 - I chose a static build to avoid DLL bitness/mismatch issues. If you prefer DLL-based runtime, remove `-static` and use the release DLLs from `C:/SFML-3.0.0/bin`.
 - If you install a different MinGW or move SFML, update the include/lib/bin paths in `.vscode/tasks.json` and this README accordingly.
 
-If you want I can also add a script to copy only the required DLLs next to the exe instead of static linking.
